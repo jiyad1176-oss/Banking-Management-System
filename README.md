@@ -27,7 +27,7 @@ JavaScript - Frontend interactivity
 
 ## 📁 Project Structure
 
-
+```text
 Banking-Management-System/
 │
 ├── src/
