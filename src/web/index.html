@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banking Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🏦 Banking Management System</h1>
+  <nav id="nav">
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="customers">Customers</button>
+    <button data-tab="open">Open Account</button>
+    <button data-tab="money">Deposit / Withdraw / Transfer</button>
+    <button data-tab="statement">Balance &amp; Statement</button>
+    <button data-tab="info">Bank Info</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section id="tab-dashboard" class="tab active">
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <h2>All Accounts</h2>
+      <div id="accountsTable" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ===== CUSTOMERS ===== -->
+  <section id="tab-customers" class="tab">
+    <div class="card">
+      <h2>Create Customer</h2>
+      <form id="customerForm">
+        <label>Name</label><input name="name" required>
+        <label>Phone</label><input name="phone" inputmode="numeric" maxlength="15">
+        <label>Email</label><input name="email" type="email">
+        <button class="primary" type="submit">Create Customer</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>All Customers</h2>
+      <div id="customersTable" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ===== OPEN ACCOUNT ===== -->
+  <section id="tab-open" class="tab">
+    <div class="card">
+      <h2>Open New Account</h2>
+      <form id="accountForm">
+        <label>Customer</label><select id="openCustomer"></select>
+        <label>Branch</label><select id="openBranch"></select>
+        <label>Account Type</label>
+        <select id="openType">
+          <option value="SAVINGS">Savings (min opening 500, 4% interest)</option>
+          <option value="CURRENT">Current (overdraft up to 5000, no interest)</option>
+        </select>
+        <label>Opening Balance (₹)</label><input id="openAmount" type="number" min="0" step="0.01" required>
+        <button class="primary" type="submit">Open Account</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== MONEY ===== -->
+  <section id="tab-money" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Deposit</h2>
+        <form id="depositForm">
+          <label>Account</label><select id="depAcc"></select>
+          <label>Amount (₹)</label><input id="depAmt" type="number" min="0.01" step="0.01" required>
+          <button class="primary" type="submit">Deposit</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Withdraw</h2>
+        <form id="withdrawForm">
+          <label>Account</label><select id="wdAcc"></select>
+          <label>Amount (₹)</label><input id="wdAmt" type="number" min="0.01" step="0.01" required>
+          <button class="primary" type="submit">Withdraw</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Transfer</h2>
+        <form id="transferForm">
+          <label>From Account</label><select id="trFrom"></select>
+          <label>To Account</label><select id="trTo"></select>
+          <label>Amount (₹)</label><input id="trAmt" type="number" min="0.01" step="0.01" required>
+          <button class="primary" type="submit">Transfer</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BALANCE & STATEMENT ===== -->
+  <section id="tab-statement" class="tab">
+    <div class="card">
+      <h2>Balance, Interest &amp; Statement</h2>
+      <div class="row">
+        <div><label>Account</label><select id="stmtAcc"></select></div>
+        <div><label>Years (for interest)</label><input id="years" type="number" min="1" value="1"></div>
+      </div>
+      <div class="row">
+        <button class="primary" id="btnBalance">Check Balance</button>
+        <button class="primary" id="btnInterest">Calculate Interest</button>
+        <button class="primary" id="btnStatement">Show Statement</button>
+      </div>
+      <div class="result" id="stmtResult"></div>
+      <div id="txnTable" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ===== BANK INFO ===== -->
+  <section id="tab-info" class="tab">
+    <div class="card"><h2>Branches</h2><div id="branchTable" class="table-wrap"></div></div>
+    <div class="card"><h2>Employees</h2><div id="employeeTable" class="table-wrap"></div></div>
+    <div class="card"><h2>Account Types</h2><div id="typeTable" class="table-wrap"></div></div>
+  </section>
+
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
